@@ -110,6 +110,36 @@ li { margin-bottom: 4px; }
 .en { color: var(--faint); font-size: 14px; }
 .small { font-size: 14px; color: var(--sub); font-weight: 400; letter-spacing: 0; }
 
+/* ---- Home 맨 위 안내 띠 (겨울방학 교육 모집) ---- */
+.callout {
+  --band: var(--red);
+  box-shadow: 0 0 0 100vmax var(--band);
+  clip-path: inset(0 -100vmax);
+  background: var(--band);
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 11px 0;
+  margin-top: -1px;
+}
+.callout p { margin: 0; font-size: 16.5px; line-height: 1.45; flex: 1 1 300px; }
+.callout p b { font-weight: 700; margin-right: 6px; }
+.callout p span { opacity: .92; }
+.ctag {
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em;
+  background: #fff; color: var(--red);
+  border-radius: 999px; padding: 2px 11px;
+}
+.cbtn {
+  background: #fff; color: var(--red);
+  font-weight: 700; font-size: 15px;
+  border-radius: 8px; padding: 6px 15px;
+  white-space: nowrap;
+}
+.cbtn:hover { text-decoration: none; background: var(--red-soft); }
+
 /* ---- Home 1줄 : 소개 | 우리가 설계하는 회로 | 칩 사진 ---- */
 .rowA { --band: var(--soft); padding: 26px 0 28px 0; }
 .eyebrow { font-size: 13px; font-weight: 600; color: var(--red); letter-spacing: 0.04em; margin: 0 0 8px 0; }
@@ -372,8 +402,9 @@ ol.pubs .venue { font-style: italic; color: var(--sub); }
     grid-template-columns: 0.82fr 1.5fr 150px;
     gap: 52px;
     align-items: center;
-    padding: 20px 0 22px 0;
+    padding: 12px 0 14px 0;
   }
+  .callout { padding: 7px 0; }
   .intro-text h1 { font-size: 32px; }
   .intro-text p.lead { font-size: 17.5px; }
   .chainbox { margin-top: 0; }
@@ -382,10 +413,10 @@ ol.pubs .venue { font-style: italic; color: var(--sub); }
   .intro-fig { max-width: none; margin-top: 0; }
   .cap { text-align: center; }
 
-  h2 { margin: 20px 0 11px 0; }
+  h2 { margin: 15px 0 10px 0; }
 
   .cols4 { grid-template-columns: repeat(4, 1fr); gap: 22px; }
-  .pics img { height: 126px; }
+  .pics img { height: 105px; }
 
   /* 세부 패널들을 한 자리에 겹쳐 두고 고른 것만 보임 → 패널을 바꿔도 아래 줄이 움직이지 않음 */
   #stage { display: grid; }
@@ -397,7 +428,7 @@ ol.pubs .venue { font-style: italic; color: var(--sub); }
   .dpane .figs img { height: 190px; }
 
   .cols3 { display: grid; grid-template-columns: 1fr 1.6fr 0.85fr; gap: 48px; }
-  .cols3 h2 { margin-top: 18px; }
+  .cols3 h2 { margin-top: 12px; }
   .cols3 p { margin: 5px 0; }
   .more { margin-top: 14px; padding: 9px 18px; }
   img.campus { height: 52px; margin-top: 8px; }
