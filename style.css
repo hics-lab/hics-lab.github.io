@@ -528,10 +528,24 @@ a.pt:hover { color: var(--link); text-decoration: none; }
 
   .pics img { height: 125px; }
 
+  /* 안내 띠 : 1줄 '모집 중 + 제목', 2줄 설명, 3줄 '자세히 보기 + 메일 버튼' */
+  .callout { padding: 10px 0 11px 0; gap: 5px 9px; }
+  .callout p { display: contents; }
+  .callout p b { font-size: 19px; margin-right: 0; flex: 1 1 0; vertical-align: 0; }
+  .callout p span { flex: 0 0 100%; font-size: 14.5px; line-height: 1.4; }
+  .ctag { font-size: 12px; padding: 3px 10px; }
+  .callout > .ctag::before { width: 6px; height: 6px; margin-right: 5px; }
+  .cmore { margin: 0 auto 0 0; font-size: 14.5px; }
+  .cbtn { font-size: 14px; padding: 6px 12px; border-radius: 8px; }
   ol.pubs li { display: block; }
   .pv { display: flex; align-items: baseline; gap: 8px; margin-bottom: 3px; }
   .prof { display: block; }
   .prof img { width: 120px; margin-bottom: 12px; }
   dl.cv { grid-template-columns: 104px 1fr; }
   .figs img { height: 130px; }
+}
+
+/* 아주 좁은 휴대폰 : 메뉴 다섯 개가 한 줄에 들어가게 */
+@media (max-width: 360px) {
+  #menu { gap: 8px; font-size: 13px; }
 }
