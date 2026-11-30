@@ -241,6 +241,17 @@ li { margin-bottom: 4px; }
 .dpane .rtext h2 { margin: 0 0 10px 0; }
 .dpane p.dlinks { font-size: 14.5px; margin: 14px 0 0 0; color: var(--faint); }
 
+/* 모집 안내 패널 */
+.jgrid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
+.jc { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 12px 18px; background: #fff; }
+.jc h3 { color: var(--red); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin: 0 0 6px 0; }
+.jc ul { list-style: none; padding: 0; margin: 0; }
+.jc li { font-size: 15px; line-height: 1.5; padding: 6px 0; margin: 0; border-top: 1px solid var(--line); }
+.jc li:first-child { border-top: 0; padding-top: 0; }
+.jc li b { margin-right: 6px; }
+.jc p { font-size: 14px; margin: 6px 0 0 0; }
+.dpane .rtext .btn { color: #fff; margin-top: 2px; }
+
 /* ---- Home 3줄 ---- */
 .flow { margin: 2px 0 12px 0; font-size: 15px; color: #b3b9c4; line-height: 2.6; }
 .flow span {
@@ -358,6 +369,17 @@ dl.cv.contact dt, dl.cv.contact dd { border: 0; padding: 2px 0; }
 .st .meta { color: var(--sub); font-size: 13.5px; margin-top: 2px; }
 p.join { margin-top: 16px; }
 
+/* ---- Education : 실습 자료 카드 ---- */
+.lcards { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 4px; }
+.lcard { display: block; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 16px 20px; color: var(--ink); background: #fff; transition: border-color .15s; }
+.lcard:hover { text-decoration: none; border-color: var(--red); }
+.lcard b { display: block; font-size: 18px; letter-spacing: -0.015em; }
+.lcard small { display: block; font-size: 14.5px; color: var(--sub); margin-top: 2px; }
+.lcard span { display: inline-block; margin-top: 12px; font-size: 14.5px; font-weight: 600; color: var(--red); }
+.cgrid h3 { color: var(--red); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin: 18px 0 2px 0; }
+.cgrid h3:first-child { margin-top: 0; }
+.cgrid .tags { margin: 10px 0 0 0; }
+
 /* ---- 강의 목록 (Education) ---- */
 table.courses { border-collapse: collapse; width: 100%; margin-top: 4px; font-size: 15.5px; }
 table.courses th, table.courses td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
@@ -402,6 +424,7 @@ a.pt:hover { color: var(--link); text-decoration: none; }
   .cols4 { grid-template-columns: 1fr 1fr; }
   .designs { grid-template-columns: repeat(3, 1fr); }
   .figs { grid-template-columns: repeat(4, 1fr); }
+  .jgrid { grid-template-columns: 1fr 1fr; }
   .stus { grid-template-columns: 1fr 1fr; }
 }
 
@@ -438,6 +461,7 @@ a.pt:hover { color: var(--link); text-decoration: none; }
   .dpane { display: grid; grid-template-columns: 400px 1fr; gap: 56px; align-items: start; padding-top: 20px; }
   .dpane .figs { margin-top: 0; grid-template-columns: repeat(5, 1fr); gap: 18px; }
   .dpane .figs img { height: 190px; }
+  .jgrid { grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 0; }
 
   .cols3 { display: grid; grid-template-columns: 1fr 1.6fr 0.85fr; gap: 48px; }
   .cols3 h2 { margin-top: 12px; }
@@ -454,6 +478,8 @@ a.pt:hover { color: var(--link); text-decoration: none; }
   .psec h2 { margin: 0 0 16px 0; }
   .stus { grid-template-columns: 1fr 1fr; gap: 14px; }
 
+  .lcards { grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 0; }
+  .cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
   .rhead { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
   .jump { margin-top: 0; }
   .rsec { display: grid; grid-template-columns: 400px 1fr; gap: 56px; align-items: start; padding: 28px 0 24px 0; }
