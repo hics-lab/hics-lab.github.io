@@ -29,13 +29,6 @@
   </div>
 </div>
 
-<!-- 겨울방학 교육 안내 띠 (5개 페이지에 같은 것이 있음) : 모집이 끝나면 이 div 를 지우면 됨 -->
-<div class="callout">
-  <span class="ctag">모집 중</span>
-  <p><b>겨울방학 회로 설계 교육</b> <span>1월 한 달간 진행합니다. 전자회로를 수강한 학생은 메일로 연락 주세요.</span> <a class="cmore" href="index.html#join" data-pane="join">자세히 보기</a></p>
-  <a class="cbtn" href="mailto:jahyun@sejong.ac.kr?subject=%EA%B2%A8%EC%9A%B8%EB%B0%A9%ED%95%99%20%ED%9A%8C%EB%A1%9C%20%EC%84%A4%EA%B3%84%20%EA%B5%90%EC%9C%A1%20%EB%AC%B8%EC%9D%98">메일 보내기 &nbsp;jahyun@sejong.ac.kr &rarr;</a>
-</div>
-
 <!-- 1줄 : 소개 | 우리가 설계하는 회로 | 칩 사진 -->
 <div class="rowA">
   <div class="intro-text">
@@ -66,9 +59,9 @@
   </div>
 </div>
 
-<!-- 2줄 : 아래 세부 패널. 처음엔 모집 안내(p-join), '연구 분야 보기' 를 누르면 연구 분야 전체(p-all), 위 '우리가 설계하는 회로' 를 누르면 그 회로 패널로 바뀜 (맨 아래 script) -->
+<!-- 2줄 : 아래 세부 패널. 처음엔 연구 분야 전체(p-all), '학부 인턴 · 대학원생 모집' 을 누르면 모집 안내(p-join), 위 '우리가 설계하는 회로' 를 누르면 그 회로 패널로 바뀜 (맨 아래 script) -->
 <div id="stage">
-<section class="pane" id="p-all">
+<section class="pane on" id="p-all">
 <h2>연구 분야 <span class="small">&nbsp;&rarr; 자세히 : <a href="research.html">Research</a> · <a href="publications.html">Publication</a></span></h2>
 <div class="cols4">
 
@@ -220,22 +213,14 @@
 </section>
 
 <!-- 모집 안내 패널 : 첫 줄의 '학부 인턴 · 대학원생 모집' 버튼을 누르면 나옴 -->
-<section class="pane dpane on" id="p-join">
+<section class="pane dpane" id="p-join">
   <div class="rtext">
     <h2>학부 인턴 · 대학원생 모집 <span class="h2en">Join HICS Lab</span></h2>
     <p>아날로그 · 혼성신호 집적회로 설계에 관심 있는 학생을 모집합니다. 메일로 상담을 요청해 주세요.</p>
     <p><a class="btn" href="mailto:jahyun@sejong.ac.kr">jahyun@sejong.ac.kr</a></p>
     <p class="dlinks"><a href="index.html#all" data-pane="all">연구 분야 보기 &rarr;</a></p>
   </div>
-  <div class="jgrid">
-    <div class="jc hot">
-      <h3>겨울방학 회로 설계 교육 <span class="ctag">모집 중</span></h3>
-      <ul>
-        <li><b>기간</b> 겨울방학 1월 한 달</li>
-        <li><b>대상</b> 전자회로를 수강한 학생</li>
-        <li><b>내용</b> 설계 툴 사용법 &rarr; 2단 증폭기 &rarr; 폴디드 캐스코드 증폭기</li>
-      </ul>
-    </div>
+  <div class="jgrid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
     <div class="jc">
       <h3>누구를</h3>
       <ul>
@@ -312,7 +297,7 @@
   var picks = document.querySelectorAll('.dz[data-pane]');
   var narrow = window.matchMedia('(max-width: 1099px)');
   function show(id) {
-    var target = document.getElementById('p-' + id) || document.getElementById('p-join');
+    var target = document.getElementById('p-' + id) || document.getElementById('p-all');
     id = target.id.slice(2);
     panes.forEach(function (p) { p.classList.toggle('on', p === target); });
     picks.forEach(function (a) {
@@ -329,7 +314,7 @@
     var id = a.getAttribute('data-pane');
     if (a.classList.contains('on')) id = 'all';          /* 고른 것을 다시 누르면 전체로 */
     id = show(id);
-    try { history.replaceState(null, '', id === 'join' ? location.pathname : '#' + id); } catch (err) {}
+    try { history.replaceState(null, '', id === 'all' ? location.pathname : '#' + id); } catch (err) {}
     if (narrow.matches) document.getElementById('stage').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   var h = location.hash.slice(1);
