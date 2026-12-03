@@ -405,6 +405,25 @@ table.courses th { font-weight: 600; color: var(--faint); font-size: 13px; lette
 table.courses td:first-child { font-weight: 600; }
 table.courses td:first-child .small { font-weight: 400; color: var(--faint); font-size: 13px; margin-left: 4px; }
 table.courses td:last-child { color: var(--sub); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* 학기 하나 = 작은 알약 */
+table.courses td i {
+  display: inline-block; font-style: normal;
+  font-size: 13px; line-height: 1.6; padding: 0 8px; margin: 1px 5px 1px 0;
+  border-radius: 999px; background: var(--soft); color: var(--sub);
+}
+
+/* ---- Education 배치 : 머리 | 왼쪽(실습 자료 · 칩 교육) + 오른쪽(강의 카드) ---- */
+.ehead h1 { margin: 24px 0 4px 0; }
+.ehead .lead { color: var(--sub); margin: 0 0 18px 0; }
+.esec { border-top: 1px solid var(--line); padding: 22px 0 10px 0; scroll-margin-top: 8px; }
+.esec h2 { margin: 0 0 12px 0; }
+.esec > p { color: var(--sub); margin: 0 0 10px 0; }
+.esec h3 { color: var(--red); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin: 18px 0 2px 0; }
+.esec h2 + h3 { margin-top: 0; }
+.esec p.guide { font-size: 14px; color: var(--sub); line-height: 1.55; margin: 14px 0 0 0; }
+.esec p.guide b { color: var(--red); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin-right: 8px; }
+.efigs { margin-top: 12px; }
+.ecourse table.courses td { background: transparent; }
 
 /* ---- 논문 ---- */
 /* 한 편 = 왼쪽 게재처 · 연도 | 오른쪽 제목 · 저자 · 서지 */
@@ -447,6 +466,7 @@ a.pt:hover { color: var(--link); text-decoration: none; }
   .figs { grid-template-columns: repeat(4, 1fr); }
   .jgrid { grid-template-columns: 1fr 1fr; }
   .stus { grid-template-columns: 1fr 1fr; }
+  .lcards { grid-template-columns: 1fr 1fr; }
 }
 
 /* ================= 넓은 화면 (PC) : 여러 단으로 ================= */
@@ -508,6 +528,62 @@ a.pt:hover { color: var(--link); text-decoration: none; }
   .rsec { display: grid; grid-template-columns: 400px 1fr; gap: 56px; align-items: start; padding: 28px 0 24px 0; }
   .rsec .figs { margin-top: 0; grid-template-columns: repeat(5, 1fr); gap: 18px; }
   .figs img { height: 190px; }
+
+  /* Education : 한 화면 */
+  .ehead { display: flex; align-items: baseline; gap: 18px; }
+  .ehead h1 { margin: 14px 0 12px 0; }
+  .ehead .lead { margin: 0; }
+  .egrid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+  .esec { padding: 16px 0 4px 0; }
+  .ecol .esec:first-child { padding-top: 16px; }
+  .egrid .lcards { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .egrid .lcard { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; padding: 12px 18px; }
+  .egrid .lcard b, .egrid .lcard small { grid-column: 1; }
+  .egrid .lcard span { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .efigs { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .efigs img { height: 128px; }
+  .ecourse { border: 0; background: var(--soft); border-radius: 14px; padding: 16px 24px 16px 24px; margin-top: 16px; }
+  .ecourse table.courses th, .ecourse table.courses td { padding: 5px 6px; line-height: 1.45; border-bottom-color: #e6e8ec; }
+  .ecourse table.courses td i { background: #fff; padding: 0 6px; }
+  .ecourse table.courses { table-layout: fixed; }               /* 학부 · 대학원 표의 학기 칸 위치를 맞춤 */
+  .ecourse table.courses td:last-child { width: 198px; }         /* 학기 알약 3개가 들어가는 폭 */
+
+  /* 내용이 짧아도 꼬리 띠가 화면 맨 아래에 붙게 (Education 만) */
+  #wrap.fill { min-height: 100vh; display: flex; flex-direction: column; }
+  #wrap.fill > .egrid { margin-bottom: 12px; }
+  #wrap.fill > #foot { margin-top: auto; }
+}
+
+/* 높이가 낮은 PC 화면 : 단계적으로 사진 · 줄 간격을 줄여 한 화면에 맞춤
+   (~860 = 1920×1080 125% · 1440×900 창, ~720 = 1920×1080 150% 노트북) */
+@media (min-width: 1100px) and (max-height: 860px) {
+  .ehead h1 { margin: 8px 0 8px 0; font-size: 26px; }
+  .esec, .ecol .esec:first-child { padding-top: 12px; }
+  .esec h2 { margin-bottom: 9px; }
+  .efigs { margin-top: 10px; }
+  .efigs img { height: 108px; }
+  .efigs figcaption { margin-top: 4px; }
+  .ecourse { padding-top: 11px; padding-bottom: 11px; margin-top: 12px; }
+  .ecourse table.courses td { padding: 2px 6px; }
+  .esec h3 { margin-top: 12px; }
+  .esec p.guide { margin-top: 10px; }
+  ul.pts li { padding: 5px 0 5px 16px; }
+  ul.pts li::before { top: 14px; }
+}
+@media (min-width: 1100px) and (max-height: 720px) {
+  .ehead { display: none; }          /* 메뉴에 이미 Education 이 표시됨 */
+  .ecol .esec:first-child { border-top: 0; }
+  .ecourse { margin-top: 12px; }
+  .esec > p:not(.guide) { display: none; }
+  .efigs img { height: 84px; }
+  .ecourse { padding-top: 9px; padding-bottom: 9px; }
+  .esec h3 { margin-top: 9px; }
+  .esec p.guide { margin-top: 8px; font-size: 13.5px; line-height: 1.45; }
+  .efigs figcaption { font-size: 12px; }
+  .efigs figcaption b { font-size: 13px; }
+  .ecourse table.courses td { font-size: 14.5px; padding: 1px 6px; }
+  .lcard small { font-size: 13.5px; }
+  .egrid .lcard { padding: 9px 16px; }
 }
 
 /* ================= 좁은 화면 (휴대폰) ================= */
@@ -537,6 +613,8 @@ a.pt:hover { color: var(--link); text-decoration: none; }
   .callout > .ctag::before { width: 6px; height: 6px; margin-right: 5px; }
   .cmore { margin: 0 auto 0 0; font-size: 14.5px; }
   .cbtn { font-size: 14px; padding: 6px 12px; border-radius: 8px; }
+  table.courses td:first-child { width: 52%; }
+  table.courses td:last-child { white-space: normal; }     /* 학기 알약은 줄을 바꿔 과목명 칸을 넓게 */
   ol.pubs li { display: block; }
   .pv { display: flex; align-items: baseline; gap: 8px; margin-bottom: 3px; }
   .prof { display: block; }
