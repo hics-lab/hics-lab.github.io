@@ -8,7 +8,9 @@
   --faint: #8b93a2;    /* 더 옅은 글자 */
   --line: #e3e6eb;     /* 테두리 */
   --soft: #f6f7f9;     /* 옅은 바탕 */
-  --red: #a3232d;      /* 세종대 붉은색 */
+  --accent: #24487f;   /* 강조색 (남색) : 메뉴 · 버튼 · 소제목 */
+  --accent-soft: #eff3f9;
+  --red: #a3232d;      /* 붉은색 : 겨울방학 교육 안내에만 씀 */
   --red-soft: #fbf1f0;
   --link: #1f4e9e;
 }
@@ -68,7 +70,7 @@ a:hover { text-decoration: underline; }
 #top .name { display: block; font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
 #top .sub { display: block; font-size: 13px; color: var(--sub); margin-top: 2px; }
 
-/* 메뉴 : 상자 없이 글자만, 지금 페이지는 아래에 붉은 줄 */
+/* 메뉴 : 상자 없이 글자만, 지금 페이지는 아래에 남색 줄 */
 #menu { display: flex; gap: 30px; align-self: flex-end; font-size: 15.5px; }
 #menu a {
   display: inline-flex;
@@ -90,7 +92,7 @@ a:hover { text-decoration: underline; }
   visibility: hidden;
 }
 #menu a:hover { text-decoration: none; color: var(--ink); }
-#menu a.here { color: var(--ink); font-weight: 700; border-bottom-color: var(--red); }
+#menu a.here { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
 
 /* ---- 본문 공통 ---- */
 h1 { font-size: 28px; line-height: 1.3; margin: 30px 0 12px 0; letter-spacing: -0.025em; }
@@ -152,7 +154,7 @@ li { margin-bottom: 4px; }
 
 /* ---- Home 1줄 : 소개 | 우리가 설계하는 회로 | 칩 사진 ---- */
 .rowA { --band: var(--soft); padding: 26px 0 28px 0; }
-.eyebrow { font-size: 13px; font-weight: 600; color: var(--red); letter-spacing: 0.04em; margin: 0 0 8px 0; }
+.eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; margin: 0 0 8px 0; }
 .intro-text h1 { font-size: 28px; margin: 0 0 12px 0; }
 .intro-text p.lead { font-size: 17px; color: var(--sub); line-height: 1.7; margin: 0; }
 .btns { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
@@ -162,11 +164,11 @@ li { margin-bottom: 4px; }
   border-radius: 8px;
   font-size: 15px;
   font-weight: 600;
-  border: 1px solid var(--red);
-  background: var(--red);
+  border: 1px solid var(--accent);
+  background: var(--accent);
   color: #fff;
 }
-.btn:hover { text-decoration: none; background: #8c1d26; border-color: #8c1d26; }
+.btn:hover { text-decoration: none; background: #1a3763; border-color: #1a3763; }
 .btn.line { background: #fff; color: var(--ink); border-color: #cdd2da; }
 .btn.line:hover { background: #fff; border-color: var(--ink); }
 
@@ -192,14 +194,14 @@ li { margin-bottom: 4px; }
   color: var(--ink);
 }
 .dz:hover { text-decoration: none; background: #fdfdfe; }
-.dz:hover b { color: var(--red); }
+.dz:hover b { color: var(--accent); }
 .dz .ic {
   flex: 0 0 auto;
   box-sizing: content-box;
   padding: 9px 7px;
   border-radius: 9px;
-  background: var(--red-soft);
-  color: var(--red);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 .dz b { display: block; font-size: 16px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
 .dz small { display: block; font-size: 13.5px; color: var(--sub); line-height: 1.4; margin-top: 1px; }
@@ -243,26 +245,26 @@ li { margin-bottom: 4px; }
 .more b { color: var(--ink); margin-right: 10px; }
 
 /* ---- Home 2줄 : 아래 세부 패널 (#stage) ----
-   p-all = 연구 분야 전체, p-osc 등 = 위에서 고른 회로. 고른 회로는 목록에서 붉게 표시 */
-.dz.on { background: var(--red-soft); box-shadow: inset 3px 0 0 var(--red); }
-.dz.on b { color: var(--red); }
-.dz.on:hover { background: var(--red-soft); }
+   p-all = 연구 분야 전체, p-osc 등 = 위에서 고른 회로. 고른 회로는 목록에서 남색으로 표시 */
+.dz.on { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+.dz.on b { color: var(--accent); }
+.dz.on:hover { background: var(--accent-soft); }
 .dpane .rtext h2 { margin: 0 0 10px 0; }
 .dpane p.dlinks { font-size: 14.5px; margin: 14px 0 0 0; color: var(--faint); }
 
 /* 모집 안내 패널 */
 .jgrid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
 .jc { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 12px 18px; background: #fff; }
-.jc h3 { color: var(--red); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin: 0 0 6px 0; }
+.jc h3 { color: var(--accent); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin: 0 0 6px 0; }
 .jc ul { list-style: none; padding: 0; margin: 0; }
 .jc li { font-size: 15px; line-height: 1.5; padding: 6px 0; margin: 0; border-top: 1px solid var(--line); }
 .jc li:first-child { border-top: 0; padding-top: 0; }
 .jc li b { margin-right: 6px; }
 .jc p { font-size: 14px; margin: 6px 0 0 0; }
 .dpane .rtext .btn { color: #fff; margin-top: 2px; }
-/* 모집 안내는 옅은 붉은 바탕으로 구분, 겨울방학 교육 칸은 붉게 채움 */
-#p-join { background: var(--red-soft); border: 1px solid #ecc9c6; border-radius: 14px; padding: 20px; margin-top: 22px; }
-#p-join .rtext h2 { color: var(--red); }
+/* 모집 안내는 옅은 남색 바탕으로 구분, 겨울방학 교육 칸은 붉게 채움 */
+#p-join { background: var(--accent-soft); border: 1px solid #c9d6e8; border-radius: 14px; padding: 20px; margin-top: 22px; }
+#p-join .rtext h2 { color: var(--accent); }
 .jc.hot { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 6px 18px rgba(163,35,45,.25); }
 .jc.hot h3 { color: #fff; font-size: 16.5px; font-weight: 800; letter-spacing: -0.01em; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 8px; }
 .jc.hot h3 .ctag { font-size: 12px; padding: 2px 10px; }
@@ -282,7 +284,7 @@ li { margin-bottom: 4px; }
   font-weight: 500;
 }
 .notice {
-  background: var(--red-soft);
+  background: var(--accent-soft);
   border-radius: 10px;
   padding: 11px 18px;
   margin: 2px 0 10px 0;
@@ -314,7 +316,7 @@ img.campus {
   background: #fff;
   white-space: nowrap;
 }
-.jump a:hover { text-decoration: none; border-color: var(--red); color: var(--red); }
+.jump a:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
 
 .rsec { border-top: 1px solid var(--line); padding: 26px 0 22px 0; scroll-margin-top: 8px; }
 .rtext h2 { margin: 0 0 10px 0; font-size: 22px; }
@@ -333,7 +335,7 @@ ul.pts li::before {
   content: "";
   position: absolute; left: 2px; top: 16px;
   width: 5px; height: 5px; border-radius: 50%;
-  background: var(--red);
+  background: var(--accent);
 }
 ul.pts li b { margin-right: 7px; }
 
@@ -361,7 +363,7 @@ ul.pts li b { margin-right: 7px; }
 .ppl { border-top: 1px solid var(--line); }
 .psec { padding: 24px 0 6px 0; scroll-margin-top: 8px; }
 .psec h2 { margin: 0 0 16px 0; }
-.psec h3 { color: var(--red); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin: 26px 0 6px 0; }
+.psec h3 { color: var(--accent); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin: 26px 0 6px 0; }
 .prof { display: flex; gap: 26px; align-items: center; }
 .prof img { width: 150px; height: auto; border-radius: 12px; flex: 0 0 auto; }
 .pname { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; margin: 0; }
@@ -383,18 +385,18 @@ dl.cv.contact dt, dl.cv.contact dd { border: 0; padding: 2px 0; }
 .st p { margin: 0; }
 .sname { font-size: 17.5px; font-weight: 700; letter-spacing: -0.015em; }
 .sname span { font-size: 13.5px; font-weight: 400; color: var(--faint); margin-left: 6px; letter-spacing: 0; }
-.st .what { color: var(--red); font-weight: 600; font-size: 15px; margin-top: 6px; }
+.st .what { color: var(--accent); font-weight: 600; font-size: 15px; margin-top: 6px; }
 .st .meta { color: var(--sub); font-size: 13.5px; margin-top: 2px; }
 p.join { margin-top: 16px; }
 
 /* ---- Education : 실습 자료 카드 ---- */
 .lcards { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 4px; }
 .lcard { display: block; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 16px 20px; color: var(--ink); background: #fff; transition: border-color .15s; }
-.lcard:hover { text-decoration: none; border-color: var(--red); }
+.lcard:hover { text-decoration: none; border-color: var(--accent); }
 .lcard b { display: block; font-size: 18px; letter-spacing: -0.015em; }
 .lcard small { display: block; font-size: 14.5px; color: var(--sub); margin-top: 2px; }
-.lcard span { display: inline-block; margin-top: 12px; font-size: 14.5px; font-weight: 600; color: var(--red); }
-.cgrid h3 { color: var(--red); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin: 18px 0 2px 0; }
+.lcard span { display: inline-block; margin-top: 12px; font-size: 14.5px; font-weight: 600; color: var(--accent); }
+.cgrid h3 { color: var(--accent); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin: 18px 0 2px 0; }
 .cgrid h3:first-child { margin-top: 0; }
 .cgrid .tags { margin: 10px 0 0 0; }
 
@@ -418,10 +420,10 @@ table.courses td i {
 .esec { border-top: 1px solid var(--line); padding: 22px 0 10px 0; scroll-margin-top: 8px; }
 .esec h2 { margin: 0 0 12px 0; }
 .esec > p { color: var(--sub); margin: 0 0 10px 0; }
-.esec h3 { color: var(--red); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin: 18px 0 2px 0; }
+.esec h3 { color: var(--accent); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin: 18px 0 2px 0; }
 .esec h2 + h3 { margin-top: 0; }
 .esec p.guide { font-size: 14px; color: var(--sub); line-height: 1.55; margin: 14px 0 0 0; }
-.esec p.guide b { color: var(--red); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin-right: 8px; }
+.esec p.guide b { color: var(--accent); font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em; margin-right: 8px; }
 .efigs { margin-top: 12px; }
 .ecourse table.courses td { background: transparent; }
 
@@ -432,7 +434,7 @@ table.courses td i {
 .cnt { font-size: 14px; font-weight: 500; color: var(--faint); margin-left: 4px; }
 ol.pubs { list-style: none; padding: 0; margin: 0; }
 ol.pubs li { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 13px 0; margin: 0; border-top: 1px solid var(--line); }
-.pv b { display: block; color: var(--red); font-size: 14.5px; font-weight: 700; line-height: 1.45; }
+.pv b { display: block; color: var(--accent); font-size: 14.5px; font-weight: 700; line-height: 1.45; }
 .pv span { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .pb { min-width: 0; }
 .pt { display: block; font-size: 16px; font-weight: 600; line-height: 1.42; color: var(--ink); letter-spacing: -0.01em; }
